@@ -1,0 +1,2 @@
+# Brak zewnętrznych zależności
+# Program używa tylko standardowej biblioteki Pythona
