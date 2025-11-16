@@ -1,2 +1,13 @@
-# Brak zewnętrznych zależności
-# Program używa tylko standardowej biblioteki Pythona
+# Wymagania dla Keyloggera Edukacyjnego (Windows)
+
+# Przechwytywanie klawiszy globalnie
+pynput>=1.7.6
+
+# Screenshoty
+Pillow>=10.0.0
+
+# Windows API (monitoring okien i schowka)
+pywin32>=306
+
+# Opcjonalne: lepsze formatowanie daty
+python-dateutil>=2.8.2

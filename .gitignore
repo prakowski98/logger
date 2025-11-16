@@ -1,6 +1,19 @@
 # Pliki wygenerowane przez program
 collected_chars_*.txt
 
+# Logi keyloggera - WAŻNE: NIE commituj danych z keyloggera!
+logs/
+logs_stealth/
+keylog_*.txt
+windows_*.txt
+clipboard_*.txt
+*.png
+screenshots/
+
+# Pliki kontrolne keyloggera
+keylogger.pid
+keylogger.stop
+
 # Python
 __pycache__/
 *.py[cod]
