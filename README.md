@@ -14,7 +14,7 @@ Program w Pythonie do zbierania znaków wprowadzanych przez użytkownika z klawi
 ## Wymagania
 
 - Python 3.6+
-- System Linux/Unix (dla modułów `tty` i `termios`)
+- Działa na Windows, Linux i macOS
 
 ## Uruchomienie
 

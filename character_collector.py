@@ -2,9 +2,14 @@
 # -*- coding: utf-8 -*-
 
 import sys
-import tty
-import termios
+import platform
 from datetime import datetime
+
+if platform.system() == 'Windows':
+    import msvcrt
+else:
+    import tty
+    import termios
 
 
 class CharacterCollector:
@@ -12,16 +17,21 @@ class CharacterCollector:
     def __init__(self):
         self.collected_chars = []
         self.running = True
+        self.is_windows = platform.system() == 'Windows'
 
     def get_char(self):
-        fd = sys.stdin.fileno()
-        old_settings = termios.tcgetattr(fd)
-        try:
-            tty.setraw(sys.stdin.fileno())
-            char = sys.stdin.read(1)
+        if self.is_windows:
+            char = msvcrt.getwch()
             return char
-        finally:
-            termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
+        else:
+            fd = sys.stdin.fileno()
+            old_settings = termios.tcgetattr(fd)
+            try:
+                tty.setraw(sys.stdin.fileno())
+                char = sys.stdin.read(1)
+                return char
+            finally:
+                termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
 
     def display_stats(self):
         print("\n" + "="*50)
@@ -65,7 +75,8 @@ class CharacterCollector:
         print("Instrukcja:")
         print("- Wpisuj dowolne znaki (polskie znaki, emoji, itd.)")
         print("- Ctrl+C aby zakończyć i wyświetlić statystyki")
-        print("- Ctrl+D aby zakończyć bez statystyk")
+        if not self.is_windows:
+            print("- Ctrl+D aby zakończyć bez statystyk")
         print("="*50)
         print("\nRozpoczynam zbieranie znaków...\n")
 
@@ -83,7 +94,7 @@ class CharacterCollector:
 
                     self.collected_chars.append(char)
 
-                    if ord(char) == 13:
+                    if ord(char) == 13 or ord(char) == 10:
                         print("\n[ENTER]")
                     elif ord(char) == 9:
                         print("[TAB]", end='')
